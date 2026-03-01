@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtualenv
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Datasets (do not upload)
+dataset/
+unseen_dataset/
+training/dataset/
+training/unseen_dataset/
+
+# Artifacts / outputs
+artifacts/
+training/artifacts/
+*.png
+*.jpg
+*.jpeg
+*.pt
+*.h5
+
+# OS/Editor
+.DS_Store
+.vscode/

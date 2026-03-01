@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About – HealHair AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo-circle">H</div>
+            <div class="logo-text">
+                <span class="logo-title">HealHair AI</span>
+                <span class="logo-subtitle">Smart scalp health assistant</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+            <a href="{{ url_for('about') }}" class="nav-link active">About</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <section class="card hero-card fade-in">
+            <div class="hero-text">
+                <h1>About HealHair AI</h1>
+                <p>
+                    HealHair AI is a Final Year Project that explores how
+                    <strong>deep learning and clinical decision support</strong> can assist
+                    with early screening of scalp conditions such as folliculitis.
+                </p>
+            </div>
+        </section>
+
+        <section class="card fade-in">
+            <h2>What problem are we solving?</h2>
+            <p>
+                Many people experience scalp issues like red bumps, itching, and discomfort,
+                but delay visiting a dermatologist due to uncertainty, cost, or access.
+                Our goal is to provide a <strong>first-step assistant</strong> that can:
+            </p>
+            <ul class="text-list">
+                <li>Screen scalp images for signs that look like folliculitis.</li>
+                <li>Combine image findings with user-reported symptoms.</li>
+                <li>Offer simple self-care tips and red-flag warnings.</li>
+                <li>Help users discover nearby dermatologists when needed.</li>
+            </ul>
+        </section>
+
+        <section class="card fade-in">
+            <h2>How does it work?</h2>
+            <ol class="text-list numbered">
+                <li>
+                    <strong>Image analysis:</strong> A 5-fold ensemble of ResNet50 models,
+                    trained on a curated scalp dataset, predicts whether the image is more
+                    likely “folliculitis” or “normal”.
+                </li>
+                <li>
+                    <strong>Symptom-aware recommendations:</strong> The user adds a short
+                    description (itching, pain, burning, duration, pus, etc.). A rule-based
+                    layer uses both the diagnosis and description to generate human-readable
+                    recommendations.
+                </li>
+                <li>
+                    <strong>Dermatologist finder:</strong> The system uses the Google Maps
+                    JavaScript + Places API to show nearby dermatologists based on the user’s
+                    live location.
+                </li>
+            </ol>
+        </section>
+
+        <section class="card fade-in">
+            <h2>Project team</h2>
+            <p>
+                HealHair AI was developed as a Final Year Project at
+                <strong>FAST National University of Computer and Emerging Sciences (NUCES), Lahore</strong>.
+            </p>
+            <ul class="text-list">
+                <li><strong>Domain:</strong> Deep Learning · Computer Vision · Healthcare support</li>
+                <li><strong>Core model:</strong> ResNet50 (ImageNet-initialized, fine-tuned on scalp dataset)</li>
+                <li><strong>Stack:</strong> PyTorch, Flask, HTML, CSS, JavaScript, Google Maps Platform</li>
+            </ul>
+        </section>
+
+        <section class="card fade-in">
+            <h2>Important disclaimer</h2>
+            <p class="disclaimer">
+                HealHair AI is <strong>not a medical device</strong> and does not provide a
+                clinical diagnosis. It is a research and educational prototype only.
+                All outputs should be treated as <strong>preliminary suggestions</strong>.
+                For any skin or health concern, users must consult a qualified dermatologist
+                or healthcare professional.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© {{ 2025 }} HealHair AI · Final Year Project · FAST NUCES Lahore</p>
+    </footer>
+
+</div>
+</body>
+</html>

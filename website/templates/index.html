@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HealHair AI – Folliculitis Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo-circle">H</div>
+            <div class="logo-text">
+                <span class="logo-title">HealHair AI</span>
+                <span class="logo-subtitle">Smart scalp health assistant</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="{{ url_for('index') }}" class="nav-link active">Home</a>
+            <a href="{{ url_for('about') }}" class="nav-link">About</a>
+        </nav>
+    </header>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <!-- Hero card -->
+       <section class="card hero-card fade-in">
+    <div class="hero-text">
+        <h1>Early help for your scalp, powered by AI.</h1>
+        <p>
+            Upload a scalp image, describe your symptoms, and HealHair AI will
+            <strong>screen for folliculitis</strong>, suggest next steps, and help you
+            discover <strong>nearby dermatologists</strong>.
+        </p>
+    </div>
+</section>
+
+
+        <!-- App grid -->
+        <section class="app-grid">
+
+            <!-- Upload + preview -->
+            <div class="card upload-card fade-in">
+                <h2>1. Upload scalp image</h2>
+                <p class="section-subtitle">
+                    Use a clear, well-lit photo focused on the affected area.
+                </p>
+
+                <form id="upload-form" class="upload-form">
+                    <label class="file-input-label">
+                        <span>Choose Image</span>
+                        <input type="file" id="image-input" name="image" accept="image/*" required>
+                    </label>
+                    <button type="submit" class="primary-btn">
+                        Analyze
+                    </button>
+                </form>
+
+                <div id="preview-container" class="preview-container">
+                    <img id="preview-img" alt="Preview" />
+                </div>
+            </div>
+
+            <!-- Prediction -->
+            <div class="card result-card fade-in">
+                <h2>2. AI screening result</h2>
+                <p class="section-subtitle">
+                    Model predictions and confidence from the ResNet50 ensemble.
+                </p>
+                <div id="result" class="result-content">
+                    <p class="placeholder-text">
+                        Upload an image and click <strong>Analyze</strong> to see results here.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Symptom description + recommendations -->
+        <section id="description-section" class="card fade-in" style="display:none;">
+            <h2>3. Describe your symptoms</h2>
+            <p class="section-subtitle">
+                This helps the system tailor recommendations (e.g., itching, pain, burning, duration).
+            </p>
+
+            <textarea id="user-description" rows="4" class="symptom-textarea"
+                      placeholder="Example: It feels very itchy, with some burning and small pus-filled bumps for 2 weeks."></textarea>
+            <button id="recommend-btn" class="secondary-btn">
+                Get Recommendations
+            </button>
+
+            <div id="recommendation-result" class="recommendation-box"></div>
+        </section>
+
+        <!-- Map + nearby dermatologists -->
+        <section id="map-section" class="card fade-in" style="display:none;">
+            <h2>4. Nearby dermatologists</h2>
+            <p class="section-subtitle">
+                Use the map below to find skin specialists close to your current location.
+            </p>
+            <button id="show-map-btn" class="primary-btn soft">
+                Show nearby dermatologists
+            </button>
+            <div id="map" class="map-box"></div>
+            <div id="places-list" class="places-cards"></div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© {{ 2025 }} HealHair AI · Final Year Project · FAST NUCES Lahore</p>
+    </footer>
+</div>
+
+<!-- Google Maps + Places -->
+<script
+    async
+    defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBy8l9BXa-JGHdW-8o1XDrxv1nIvswT6tQ&libraries=places">
+</script>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

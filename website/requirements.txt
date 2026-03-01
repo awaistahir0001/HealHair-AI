@@ -1,0 +1,8 @@
+flask
+torch
+torchvision
+pillow
+numpy
+python-dotenv
+groq
+sentence-transformers
