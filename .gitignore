@@ -16,6 +16,7 @@ dataset/
 unseen_dataset/
 training/dataset/
 training/unseen_dataset/
+evaluate_resnet50_unseen.py
 
 # Artifacts / outputs
 artifacts/
